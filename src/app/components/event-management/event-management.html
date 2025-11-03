@@ -1,0 +1,103 @@
+<div class="management-container">
+    <a [routerLink]="['/dashboard']" class="back-link">← Back to Dashboard</a>
+    
+    @if (isLoading) {
+        <div class="loading-state">Loading event management data...</div>
+    } @else if (event) {
+        
+        <div class="event-header">
+            <h1>Manage: {{ event.title }}</h1>
+            <p><strong>Date:</strong> {{ event.event_date | date:'fullDate' }}</p>
+            <p><strong>Location:</strong> {{ event.location }}</p>
+        </div>
+        
+        @if (attendanceStats) {
+            <div class="stats-section">
+                <h3>Attendance Metrics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card rating-avg">
+                        <h4>Avg. Rating</h4>
+                        <p class="stat-number">
+                            {{ averageRating !== null ? averageRating : 'N/A' }}
+                            @if (averageRating !== null) { <span>/ 5</span> }
+                        </p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Total Registered</h4>
+                        <p class="stat-number">{{ attendanceStats.totalRegistered }}</p>
+                    </div>
+                    <div class="stat-card attended">
+                        <h4>Total Attended</h4>
+                        <p class="stat-number">{{ attendanceStats.totalAttended }}</p>
+                    </div>
+                    <div class="stat-card percentage">
+                        <h4>Attendance Rate</h4>
+                        <p class="stat-number">{{ attendancePercentage }}%</p>
+                    </div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar" [style.width.%]="attendancePercentage"></div>
+                    <span class="progress-label">{{ attendancePercentage }}% Attendance</span>
+                </div>
+            </div>
+        }
+
+        <div class="feedback-list-section">
+            <h3>Participant Feedback ({{ feedbackList?.length || 0 }} Reviews)</h3>
+            
+            @if (feedbackList; as feedback) {
+                
+                @if (feedback.length > 0) {
+                    <ul class="feedback-items">
+                        @for (item of feedback; track item.id) { 
+                            <li class="feedback-item">
+                                <div class="item-header">
+                                    <strong>{{ item.users.name }}</strong>
+                                    <span class="rating-star">⭐ {{ item.rating }} / 5</span>
+                                </div>
+                                <p class="comment-text">{{ item.comment || 'No comment provided.' }}</p>
+                                <span class="date-submitted">Submitted on: {{ item.created_at | date:'mediumDate' }}</span>
+                            </li>
+                        }
+                    </ul>
+                } @else {
+                    <p class="info-msg">No feedback has been submitted for this event yet.</p>
+                }
+            }
+        </div>
+
+        <div class="registrations-section">
+            <h3>Participant Management ({{ registrations?.length || 0 }} Total)</h3>
+            
+            @if (registrations; as regs) {
+                @if (regs.length > 0) {
+                    <ul class="participants-list">
+                        @for (reg of regs; track reg.id) { 
+                            <li [class.attended]="reg.attended" [class.absent]="!reg.attended"> 
+                                <div class="participant-info">
+                                    <strong>{{ reg.users.name }}</strong> 
+                                    <span class="reg-date">(Registered: {{ reg.registration_date | date:'short' }})</span>
+                                </div>
+                                
+                                <div class="actions">
+                                    <span class="status-badge">{{ reg.attended ? 'ATTENDED' : 'REGISTERED' }}</span>
+                                    
+                                    <button class="check-in-btn" 
+                                            (click)="onToggleAttendance(reg.id, reg.attended)">
+                                        {{ reg.attended ? 'Mark Absent' : 'Mark Attended' }}
+                                    </button>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                } @else {
+                    <p class="info-msg">No participants have registered for this event yet.</p>
+                }
+            }
+        </div>
+
+    } @else {
+        <p class="error-msg">Event details could not be loaded.</p>
+    }
+</div>

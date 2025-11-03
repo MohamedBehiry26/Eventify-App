@@ -1,0 +1,132 @@
+.event-listing-header {
+    max-width: 1200px;
+    margin: 0 auto ;
+    padding: 0 20px;
+}
+
+.event-listing-header h1 {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    width: fit-content;
+    margin-bottom: 30px;
+}
+
+.filter-controls button {
+    background-color: #fff;
+    color: var(--text-dark);
+    padding: 10px 20px;
+    border: none;
+    border-right: 1px solid #ddd;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.filter-controls button:last-child {
+    border-right: none;
+}
+
+.filter-controls button.active {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+}
+.filter-controls button:hover:not(.active) {
+    background-color: var(--bg-light);
+}
+
+.event-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.event-card {
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-default);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.event-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-5px);
+}
+
+.event-card h2 {
+    font-size: 1.5em;
+    color: var(--primary-color);
+    padding: 15px 20px 5px;
+    margin: 0;
+}
+
+.details {
+    padding: 10px 20px;
+    font-size: 0.9em;
+    color: #666;
+    flex-grow: 1;
+}
+
+.details strong {
+    color: var(--text-dark);
+    display: block;
+    margin-bottom: 3px;
+    font-weight: 600;
+}
+
+.event-card button {
+    background-color: var(--secondary-color);
+    color: white;
+    width: 100%;
+    padding: 15px;
+    border-radius: 0 0 12px 12px;
+    font-size: 1em;
+}
+
+.empty-state, .loading-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px;
+    font-size: 1.2em;
+    color: #999;
+}
+
+.event-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+@media (max-width: 640px) {
+    .event-grid {
+        grid-template-columns: 1fr;
+        padding: 0 10px;
+        gap: 20px;
+    }
+
+    .event-listing-header {
+        padding: 0 20px;
+    }
+
+    .filter-controls {
+        width: 100%;
+        justify-content: center;
+        border: 0;
+    }
+}

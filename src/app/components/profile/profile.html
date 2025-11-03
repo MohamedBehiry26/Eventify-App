@@ -1,0 +1,25 @@
+<div class="profile-container">
+    <a [routerLink]="['/']" class="back-link">← Back to Home</a>
+    <h2>My Profile Information</h2>
+
+    <form [formGroup]="profileForm" (ngSubmit)="onUpdateProfile()">
+        
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input id="name" type="text" formControlName="name" placeholder="Your Name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email Address (Cannot be changed)</label>
+            <input id="email" type="email" formControlName="email" readonly>
+        </div>
+        
+        <p class="role-info">Your role: 
+            <span class="role-badge">{{ userRole | titlecase }}</span>
+        </p>
+
+        <button type="submit" [disabled]="profileForm.invalid || profileForm.pristine" class="update-btn">
+            Update Profile
+        </button>
+    </form>
+</div>

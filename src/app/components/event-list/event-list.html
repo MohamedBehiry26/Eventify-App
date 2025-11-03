@@ -1,0 +1,37 @@
+<div class="event-listing-header">
+  <h1>Event Listings</h1>
+
+  <div class="filter-controls">
+    <button (click)="setFilter('upcoming')" [class.active]="activeFilter === 'upcoming'">Upcoming</button>
+    <button (click)="setFilter('past')" [class.active]="activeFilter === 'past'">Past Events</button>
+    <button (click)="setFilter('all')" [class.active]="activeFilter === 'all'">All Events</button>
+  </div>
+</div>
+
+<div class="event-grid">
+  @if (events$ | async; as events) {
+    @if (events && events.length > 0) {
+      @for (event of events; track event.id) {
+        <div class="event-card">
+          <h2>{{ event.title }}</h2>
+
+          <div class="details">
+            <p><strong>Date:</strong> {{ event.event_date | date:'fullDate' }}</p>
+            <p><strong>Location:</strong> {{ event.location }}</p>
+            <p><strong>Organizer:</strong> {{ event.users.name }}</p>
+          </div>
+
+          <button [routerLink]="['/event', event.id]">View Details & Register</button>
+        </div>
+      }
+    } @else {
+      <div class="empty-state">
+        <p>No events found for this filter setting.</p>
+      </div>
+    }
+  } @else {
+    <div class="loading-state">
+      <p>Loading events data...</p>
+    </div>
+  }
+</div>

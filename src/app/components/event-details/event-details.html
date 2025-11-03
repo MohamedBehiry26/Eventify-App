@@ -1,0 +1,77 @@
+<div class="details-container">
+  <a [routerLink]="['/']" class="back-link">← Back to Event List</a>
+
+  @if (event) {
+    <div class="event-card">
+      <h1>{{ event.title }}</h1>
+      
+      <div class="details-section">
+        <p><strong>Date & Time:</strong> {{ event.event_date | date:'fullDate' }}</p>
+        <p><strong>Location:</strong> {{ event.location }}</p>
+        <p><strong>Organizer:</strong> {{ event.users.name }}</p>
+      </div>
+
+      <div class="description-section">
+        <h3>About the Event</h3>
+        <p>{{ event.description }}</p>
+      </div>
+
+      <div class="registration-section">
+        <h3>Registration</h3>
+        
+        @if (!isLoggedIn) {
+          <p class="warning-msg">Please <a [routerLink]="['/login']">Log In</a> or <a [routerLink]="['/signup']">Sign Up</a> to register for this event.</p>
+        } @else {
+          
+          @if (registrationStatus === 'success') {
+            <p class="success-msg">✅ You are successfully registered!</p>
+          } @else if (registrationStatus === 'already') {
+            <p class="info-msg">ℹ️ You are already registered for this event.</p>
+          } @else {
+            <button (click)="register()" class="register-btn">Register Now</button>
+          }
+        }
+      </div>
+
+      <div class="feedback-section">
+        <h3>Event Feedback</h3>
+        
+        @switch (feedbackEligibility) {
+            @case ('checking') {
+                <p>Checking eligibility...</p>
+            }
+            @case ('not_ended') {
+                <p class="info-msg">Feedback will be available after the event ends.</p>
+            }
+            @case ('not_attended') {
+                <p class="warning-msg">You must attend and be checked in to leave feedback.</p>
+            }
+            @case ('already_submitted') {
+                <p class="success-msg">Thank you! Your feedback has been recorded.</p>
+            }
+            @case ('eligible') {
+                <div class="feedback-form-card">
+                    <h4>Share your experience (Rating: 1-5)</h4>
+                    <form [formGroup]="feedbackForm" (ngSubmit)="submitFeedback()">
+                        
+                        <div class="rating-input">
+                            <label>Rating (1-5):</label>
+                            <input type="number" formControlName="rating" min="1" max="5" required>
+                        </div>
+                        
+                        <textarea formControlName="comment" placeholder="Optional comments..." rows="3"></textarea>
+                        
+                        <button type="submit" [disabled]="feedbackForm.invalid" class="submit-feedback-btn">Submit Feedback</button>
+                    </form>
+                </div>
+            }
+        }
+    </div>
+
+    </div>
+  } @else {
+    <div class="loading-state">
+      <p>Loading event details...</p>
+    </div>
+  }
+</div>

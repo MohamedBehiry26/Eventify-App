@@ -1,0 +1,87 @@
+<nav class="navbar">
+    <div class="nav-content">
+        <a [routerLink]="['/']" class="logo">
+            <span class="logo-text">Eventify</span>
+        </a>
+
+        <div class="nav-links">
+                <h4>Total</h4>
+            <a [routerLink]="['/']"
+               routerLinkActive="active-link"
+               [routerLinkActiveOptions]="{exact: true}"
+               class="nav-item">Events</a>
+
+            @if (currentUser) {
+                <a [routerLink]="['/profile']"
+                   routerLinkActive="active-link"
+                   class="nav-item profile-btn ">Profile</a>
+
+                @if (userRole === 'organizer') {
+
+                    <div class="notifications-container">
+                        <a [routerLink]="['/dashboard']"
+                           routerLinkActive="active-link"
+                           class="nav-item dashboard-btn">
+                            Dashboard
+                        </a>
+
+                        <button (click)="toggleDropdown()" class="notification-icon-btn">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="var(--primary-color)">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-2.81a3 3 0 00-.795-3.328 6.643 6.643 0 01-1.397-2.618A4 4 0 0012 3c-1.355 0-2.637.525-3.598 1.472a6.643 6.643 0 01-1.397 2.618A3 3 0 004.405 14.19L3 17h5m7 0a2 2 0 11-4 0m4 0h-4"/>
+                            </svg>
+
+                            @if (unreadNotificationsCount > 0) {
+                                <span class="notification-badge">{{ unreadNotificationsCount }}</span>
+                            }
+                        </button>
+
+                        @if (isDropdownOpen) {
+                            <div class="notifications-dropdown">
+                                <h4 class="dropdown-header">
+                                    New Registrations
+                                    <button (click)="toggleDropdown()" class="close-dropdown-btn">✖</button>
+                                </h4>
+                                @if (notificationsList && notificationsList.length > 0) {
+                                    <ul class="notification-list">
+                                        @for (note of notificationsList; track note.id) {
+                                            <li class="notification-item" [class.unread]="!note.is_read">
+                                                <div class="notification-content" (click)="navigateToManagement(note.event_id)">
+                                                    <p>{{ note.message }}</p>
+                                                    <small>{{ note.created_at | date:'shortTime' }}</small>
+                                                </div>
+
+                                                <div class="notification-actions">
+                                                    <button class="action-delete" (click)="onDeleteSingleNotification(note.id)">
+                                                        ✖
+                                                    </button>
+                                                </div>
+                                            </li>
+                                        }
+                                    </ul>
+
+                                    <div class="dropdown-footer">
+                                        <button (click)="onClearReadNotifications()" class="clear-read-btn">
+                                            Clear All Read Notifications ({{ readNotificationsCount }})
+                                        </button>
+                                    </div>
+
+                                } @else {
+                                    <p class="no-notifications">No recent notifications.</p>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+                <button (click)="onLogout()" class="nav-item logout-btn">Logout</button>
+            } @else {
+                <a [routerLink]="['/login']"
+                   routerLinkActive="active-link"
+                   class="nav-item login-btn">Login</a>
+
+                <a [routerLink]="['/signup']"
+                   routerLinkActive="active-link"
+                   class="nav-item signup-btn">Sign Up</a>
+            }
+        </div>
+    </div>
+</nav>

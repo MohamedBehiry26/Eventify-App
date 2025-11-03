@@ -1,0 +1,18 @@
+<div class="signup-container">
+    <h2>Create Eventify Account</h2>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+
+        <input type="text" formControlName="name" placeholder="Full Name" required>
+        <input type="email" formControlName="email" placeholder="Email" required>
+        <input type="password" formControlName="password" placeholder="Password (min 6 chars)" required>
+        <div class="role-selection">
+            <label><input type="radio" formControlName="role" value="participant" required> Participant</label>
+            <label><input type="radio" formControlName="role" value="organizer" required> Organizer</label>
+        </div>
+
+        <button type="submit" [disabled]="signupForm.invalid">Sign Up</button>
+    </form>
+
+    <p>Already have an account? <a [routerLink]="['/login']">Login here</a></p>
+</div>
